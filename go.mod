@@ -2,6 +2,6 @@ module github.com/charliie-dev/blog
 
 go 1.27.0
 
-toolchain go1.27.1
+toolchain go1.27.4
 
 require github.com/imfing/hextra v0.13.0 // indirect
