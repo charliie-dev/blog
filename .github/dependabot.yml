@@ -13,6 +13,8 @@ updates:
     reviewers:
       - "CharlesChiuGit"
     target-branch: "main"
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "chore(ci.deps)"
     groups:
