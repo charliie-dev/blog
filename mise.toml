@@ -5,7 +5,7 @@
 idiomatic_version_file_enable_tools = ["go"]
 
 [tools]
-hugo = "0.167.0"
+hugo = "0.172.4"
 
 [tasks.build]
 description = "Build the site into public/"
