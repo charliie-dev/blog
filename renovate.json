@@ -1,25 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Run by meta's self-renovate.yml. go.mod is a Hugo module: go mod tidy cannot see Hugo imports and would delete their requires and go.sum entries, so the gomod-tidy preset is ignored.",
+  "description": "Run by meta's self-renovate.yml. go.mod is a Hugo module: go mod tidy cannot see Hugo imports, so the gomod-tidy preset is ignored.",
   "extends": ["github>charliie-dev/meta:renovate-preset"],
   "ignorePresets": ["github>charliie-dev/meta:renovate-gomod-tidy"],
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Hextra's version in hugo.yaml; the gomod manager reads only go.mod.",
+      "description": "The Hextra theme's version in hugo.yaml, which no built-in manager reads.",
       "managerFilePatterns": ["/^hugo\\.yaml$/"],
       "matchStrings": ["path: (?<depName>github\\.com/imfing/hextra)\\n\\s+version: (?<currentValue>v\\S+)"],
       "datasourceTemplate": "go"
-    }
-  ],
-  "packageRules": [
-    {
-      "description": "Go marks the theme indirect because no Go code imports it, and Renovate skips indirect modules by default. One group, because go.mod and hugo.yaml must move together. The shared preset's gomod rule would hold it on the dashboard for an approval.",
-      "matchPackageNames": ["github.com/imfing/hextra"],
-      "enabled": true,
-      "groupName": "hextra",
-      "commitMessagePrefix": "chore(theme):",
-      "dependencyDashboardApproval": false
     }
   ]
 }

@@ -3,7 +3,7 @@ locale: en-us
 title: charliie.dev
 enableRobotsTXT: true
 
-# Hextra as a Hugo module; the version is pinned in go.mod too (Renovate updates both).
+# Hextra as a Hugo module, pinned only here: Hugo ignores a version in go.mod for a pinned import.
 module:
   hugoVersion:
     extended: true
