@@ -1,6 +1,6 @@
 # go 只為了 Hugo Modules 抓 theme;版本由 go.mod 的 `toolchain` 行決定(mise 讀它當
-# idiomatic version file)。go.mod 的 `go` 指令刻意比 toolchain 低一個 patch:hugo 每次
-# 解析模組都會重寫 go.mod,兩者同版時會把 toolchain 行拿掉。
+# idiomatic version file)。go.mod 的 `go` 指令刻意比 toolchain 低:兩者同版時
+# hugo 會停在「updates to go.mod needed」。
 [settings]
 idiomatic_version_file_enable_tools = ["go"]
 

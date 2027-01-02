@@ -3,14 +3,18 @@ locale: en-us
 title: charliie.dev
 enableRobotsTXT: true
 
-# Hextra as a Hugo module; the version is pinned in go.mod too (Renovate updates both).
+# Hextra as a Hugo module, pinned only here: Hugo ignores a version in go.mod for a pinned import.
 module:
+  # Hugo treats every module as private by default, which skips Go's public checksum database. There
+  # is no go.sum, so that database is what notices a release whose content changed.
+  private: none
+  # Hugo before 0.150.0 ignores the pin below and takes the latest release; `min` makes it warn.
   hugoVersion:
     extended: true
-    min: "0.146.0"
+    min: "0.150.0"
   imports:
     - path: github.com/imfing/hextra
-      version: v0.13.0
+      version: v0.13.1
 
 services:
   googleAnalytics:
@@ -35,8 +39,6 @@ markup:
     noClasses: false
     codeFences: true
     guessSyntax: true
-
-enableInlineShortcodes: true
 
 # Categories are folded into tags; tags are the only taxonomy.
 taxonomies:

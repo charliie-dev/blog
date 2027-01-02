@@ -1,6 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Run by meta's self-renovate.yml. go.mod is a Hugo module: go mod tidy cannot see Hugo imports and would delete their requires and go.sum entries, so the gomod-tidy preset is ignored.",
+  "description": "Run by meta's self-renovate.yml. go.mod is a Hugo module: go mod tidy cannot see Hugo imports, so the gomod-tidy preset is ignored.",
   "extends": ["github>charliie-dev/meta:renovate-preset"],
-  "ignorePresets": ["github>charliie-dev/meta:renovate-gomod-tidy"]
+  "ignorePresets": ["github>charliie-dev/meta:renovate-gomod-tidy"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The Hextra theme's version in hugo.yaml, which no built-in manager reads.",
+      "managerFilePatterns": ["/^hugo\\.yaml$/"],
+      "matchStrings": ["path: (?<depName>github\\.com/imfing/hextra)\\n\\s+version: (?<currentValue>v\\S+)"],
+      "datasourceTemplate": "go"
+    }
+  ]
 }
