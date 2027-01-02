@@ -4,8 +4,11 @@ title: charliie.dev
 enableRobotsTXT: true
 
 # Hextra as a Hugo module, pinned only here: Hugo ignores a version in go.mod for a pinned import.
-# Hugo older than 0.150.0 ignores the pin and takes the latest release, hence `min`.
 module:
+  # Hugo treats every module as private by default, which skips Go's public checksum database. There
+  # is no go.sum, so that database is what notices a release whose content changed.
+  private: none
+  # Hugo before 0.150.0 ignores the pin below and takes the latest release; `min` makes it warn.
   hugoVersion:
     extended: true
     min: "0.150.0"
