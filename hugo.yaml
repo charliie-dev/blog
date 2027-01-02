@@ -4,10 +4,11 @@ title: charliie.dev
 enableRobotsTXT: true
 
 # Hextra as a Hugo module, pinned only here: Hugo ignores a version in go.mod for a pinned import.
+# Hugo older than 0.150.0 ignores the pin and takes the latest release, hence `min`.
 module:
   hugoVersion:
     extended: true
-    min: "0.146.0"
+    min: "0.150.0"
   imports:
     - path: github.com/imfing/hextra
       version: v0.13.1
@@ -35,8 +36,6 @@ markup:
     noClasses: false
     codeFences: true
     guessSyntax: true
-
-enableInlineShortcodes: true
 
 # Categories are folded into tags; tags are the only taxonomy.
 taxonomies:
